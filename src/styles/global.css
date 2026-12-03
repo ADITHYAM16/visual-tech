@@ -156,6 +156,35 @@
 .sidebar-enter { transform: translateX(-100%); }
 .sidebar-enter-active { transform: translateX(0); transition: transform 200ms ease; }
 
+/* ── Laptop animations ── */
+@keyframes laptopSlide {
+  0%   { opacity: 0; transform: translateX(-80px) translateY(30px) rotate(-4deg); }
+  60%  { transform: translateX(6px) translateY(-4px) rotate(0.5deg); }
+  80%  { transform: translateX(-3px) translateY(1px) rotate(0deg); }
+  100% { opacity: 1; transform: translateX(0) translateY(0) rotate(0deg); }
+}
+@keyframes laptopFloat {
+  0%,100% { transform: translateY(0px); }
+  50%     { transform: translateY(-6px); }
+}
+@keyframes screenType {
+  0%,100% { opacity: 1; }
+  50%     { opacity: 0.5; }
+}
+@keyframes progressBar {
+  0%   { width: 0%; }
+  60%  { width: 85%; }
+  80%  { width: 92%; }
+  100% { width: 100%; }
+}
+.animate-laptop-slide {
+  animation:
+    laptopSlide 1s cubic-bezier(.22,.68,0,1.2) 0.3s both,
+    laptopFloat 4s ease-in-out 1.4s infinite;
+}
+.animate-screen-type  { animation: screenType  2s ease-in-out 1.2s infinite; }
+.animate-progress-bar { animation: progressBar 3s ease-out  1.5s infinite; }
+
 /* Scrollbar */
 ::-webkit-scrollbar { width: 6px; height: 6px; }
 ::-webkit-scrollbar-track { background: transparent; }

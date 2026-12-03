@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import logo from '../../assets/Visual Tech Orbital Logo.png';
+import laptopImg from '../../assets/laptop.png';
 
 const roleConfig = {
   admin: {
@@ -176,23 +177,16 @@ export default function Login() {
             </div>
           </div>
 
-          <div className="relative z-20 mt-6 mb-4 md:mb-8 md:pr-8 animate-fade-in-left delay-400">
-            <div className="bg-[#12518A] bg-opacity-90 border border-white border-opacity-25 rounded-[16px] p-4 max-w-xs shadow-lg">
-              <div className="flex items-center justify-between gap-2 mb-2">
-                <div className="flex items-center gap-1">
-                  <span className="material-symbols-outlined text-white" style={{ fontSize: '16px' }} aria-hidden>account_tree</span>
-                  <span className="font-body text-xs font-semibold text-white">Sprint Pipeline</span>
-                </div>
-                <span className="font-mono text-xs text-white bg-[#1769AA] px-2 py-0.5 rounded-full">v2.4</span>
-              </div>
-              <div className="grid grid-cols-3 gap-1 items-center">
-                {[['Plan','12 tasks'],['Build','8 active'],['Ship','94%']].map(([label, val], i) => (
-                  <div key={label} className={`${i === 1 ? 'bg-[#1769AA] border-white border-opacity-35' : 'bg-[#12518A] border-white border-opacity-20'} border rounded-[6px] px-2 py-1 flex flex-col gap-0.5`}>
-                    <span className="font-body text-[11px] font-medium text-white">{label}</span>
-                    <span className="font-mono text-xs text-white tabular-nums">{val}</span>
-                  </div>
-                ))}
-              </div>
+          <div className="relative z-20 mt-6 mb-4 md:mb-8 md:pr-8 animate-laptop-slide flex flex-col items-start gap-2">
+            <img
+              src={laptopImg}
+              alt="Visual Tech Login Portal"
+              className="w-72 drop-shadow-2xl"
+              draggable={false}
+            />
+            <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/10 border border-white/20 backdrop-blur-sm">
+              <span className="w-2 h-2 rounded-full bg-green-400 animate-pulse shrink-0" />
+              <span className="font-mono text-[11px] text-white/80 tracking-wider">Visual Tech Login Portal</span>
             </div>
           </div>
         </div>
