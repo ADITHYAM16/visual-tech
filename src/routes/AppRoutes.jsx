@@ -26,7 +26,7 @@ import MgrProjects from '../pages/manager/MgrProjects';
 import MgrTasks from '../pages/manager/MgrTasks';
 import TaskAssignment from '../pages/manager/TaskAssignment';
 import TeamMembers from '../pages/manager/TeamMembers';
-import MgrInbox from '../pages/manager/MgrInbox';
+import MgrChat from '../pages/manager/MgrChat';
 import MgrAnalytics from '../pages/manager/MgrAnalytics';
 import MgrReports from '../pages/manager/MgrReports';
 import MgrCalendar from '../pages/manager/MgrCalendar';
@@ -45,6 +45,7 @@ import AdminAnalytics from '../pages/admin/AdminAnalytics';
 import AdminReports from '../pages/admin/AdminReports';
 import AdminActivity from '../pages/admin/AdminActivity';
 import AdminSettings from '../pages/admin/AdminSettings';
+import AdminMessages from '../pages/admin/AdminMessages';
 
 // 404
 import NotFound from '../pages/NotFound';
@@ -78,7 +79,7 @@ export default function AppRoutes() {
         <Route path="tasks" element={<MgrTasks />} />
         <Route path="assignments" element={<TaskAssignment />} />
         <Route path="team" element={<TeamMembers />} />
-        <Route path="inbox" element={<MgrInbox />} />
+        <Route path="chat" element={<MgrChat />} />
         <Route path="analytics" element={<MgrAnalytics />} />
         <Route path="reports" element={<MgrReports />} />
         <Route path="calendar" element={<MgrCalendar />} />
@@ -96,6 +97,7 @@ export default function AppRoutes() {
         <Route path="projects" element={<AdminProjects />} />
         <Route path="tasks" element={<AdminTasks />} />
         <Route path="team" element={<AdminTeam />} />
+        <Route path="messages" element={<AdminMessages />} />
         <Route path="analytics" element={<AdminAnalytics />} />
         <Route path="reports" element={<AdminReports />} />
         <Route path="activity" element={<AdminActivity />} />

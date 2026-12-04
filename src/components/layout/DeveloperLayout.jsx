@@ -6,7 +6,9 @@ import {
   User, Settings, LogOut, X, Menu, Search, ChevronDown, BrainCircuit
 } from 'lucide-react';
 import ProfilePicUpload from '../ui/ProfilePicUpload';
+import NotificationBell from '../ui/NotificationBell';
 import logo from '../../assets/Visual Tech Orbital Logo.png';
+import DevChatBot from '../../pages/developer/DevChatBot';
 
 const navItems = [
   { section: 'Main Menu', links: [
@@ -117,6 +119,7 @@ export default function DeveloperLayout() {
             </div>
           </div>
           <div className="flex items-center gap-3">
+            <NotificationBell />
             <button className="inline-flex items-center gap-2.5 pl-1.5 pr-3 py-1 rounded-full bg-white border border-[#D4E6E5] hover:bg-[#E2F4F3] transition-colors">
               {user?.profile_image
                 ? <img src={user.profile_image} alt={user.full_name} className="w-8 h-8 rounded-full object-cover" />
@@ -135,6 +138,7 @@ export default function DeveloperLayout() {
           <Outlet />
         </main>
       </div>
+      <DevChatBot />
     </div>
   );
 }

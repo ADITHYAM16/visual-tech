@@ -2,11 +2,12 @@ import { useState } from 'react';
 import { NavLink, Outlet, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import {
-  LayoutDashboard, FolderKanban, CheckSquare, UserPlus, Users, Inbox,
+  LayoutDashboard, FolderKanban, CheckSquare, UserPlus, Users,
   BarChart3, FileSpreadsheet, Calendar, Target, History, Settings, UserCircle,
-  LifeBuoy, LogOut, X, Menu, Search, Bell, ChevronDown, PanelLeft, Plus
+  LifeBuoy, LogOut, X, Menu, Search, ChevronDown, PanelLeft, Plus, MessageSquare
 } from 'lucide-react';
 import ProfilePicUpload from '../ui/ProfilePicUpload';
+import NotificationBell from '../ui/NotificationBell';
 import logo from '../../assets/Visual Tech Orbital Logo.png';
 
 const navGroups = [
@@ -16,7 +17,7 @@ const navGroups = [
     { to: '/manager/tasks',       icon: CheckSquare,     label: 'My Tasks' },
     { to: '/manager/assignments', icon: UserPlus,        label: 'Task Assignment' },
     { to: '/manager/team',        icon: Users,           label: 'Team Members' },
-    { to: '/manager/inbox',       icon: Inbox,           label: 'Inbox', badge: 4 },
+    { to: '/manager/chat',        icon: MessageSquare,   label: 'Messages' },
   ]},
   { section: 'Reporting', links: [
     { to: '/manager/analytics', icon: BarChart3,       label: 'Analytics' },
@@ -123,10 +124,7 @@ export default function ManagerLayout() {
                 <input type="search" placeholder="Search tasks, projects..." className="pl-8 pr-3 py-1.5 w-48 lg:w-56 rounded-full border border-[#ECECF1] bg-[#F9F9FB] font-jakarta text-xs text-[#252533] placeholder:text-[#6E6E7A] focus:border-[#6554E8] focus:bg-white focus:ring-0 focus:outline-none" />
               </div>
               <div className="relative">
-                <button aria-label="Notifications" className="relative p-2 rounded-full border border-[#ECECF1] bg-white text-[#6E6E7A] hover:bg-[#F9F9FB]">
-                  <Bell size={16} />
-                  <span className="absolute -top-0.5 -right-0.5 w-4 h-4 rounded-full bg-[#EB4D9B] text-white font-jakarta text-[11px] flex items-center justify-center tabular-nums">3</span>
-                </button>
+                <NotificationBell />
               </div>
               <button className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md bg-[#6554E8] text-white hover:bg-[#4B3C8F] font-jakarta text-[13px] font-semibold transition-colors shrink-0">
                 <Plus size={16} aria-hidden /><span className="hidden sm:inline">Add New Task</span>

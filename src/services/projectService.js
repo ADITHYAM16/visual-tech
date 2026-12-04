@@ -49,6 +49,19 @@ export const projectService = {
     if (error) throw error;
   },
 
+  async getByDeveloper(userId) {
+    const { data, error } = await supabase
+      .from('project_members')
+      .select('projects(id, project_name, description, project_code, status, progress, deadline, team_size, start_date, project_manager_id, users!projects_project_manager_id_fkey(full_name))')
+      .eq('user_id', userId);
+    if (error) throw error;
+    return data
+      .map(pm => pm.projects)
+      .filter(Boolean)
+      .filter(p => p.status !== 'Archived')
+      .map(p => ({ ...p, manager_name: p.users?.full_name ?? 'Unassigned' }));
+  },
+
   // Realtime subscription
   subscribe(callback) {
     return supabase

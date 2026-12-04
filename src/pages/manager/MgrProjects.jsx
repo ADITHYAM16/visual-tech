@@ -14,7 +14,7 @@ const statusColors = {
   Cancelled:     'bg-[#FEE2E2] text-[#DC2626]',
 };
 
-const EMPTY = { project_name: '', description: '', deadline: '', status: 'Planning', priority: 'Medium' };
+const EMPTY = { project_name: '', description: '', deadline: '', status: 'Planning', priority: 'Medium', progress: 0 };
 
 export default function MgrProjects() {
   const { user } = useAuth();
@@ -34,7 +34,7 @@ export default function MgrProjects() {
   function openCreate() { setEditProject(null); setForm(EMPTY); setModalError(''); setShowModal(true); }
   function openEdit(p) {
     setEditProject(p);
-    setForm({ project_name: p.project_name, description: p.description ?? '', deadline: p.deadline ?? '', status: p.status, priority: p.priority ?? 'Medium' });
+    setForm({ project_name: p.project_name, description: p.description ?? '', deadline: p.deadline ?? '', status: p.status, priority: p.priority ?? 'Medium', progress: p.progress ?? 0 });
     setModalError('');
     setShowModal(true);
   }
@@ -129,6 +129,23 @@ export default function MgrProjects() {
               <span className="font-jakarta text-xs font-semibold text-[#252533]">Deadline</span>
               <input type="date" value={form.deadline} onChange={e => setForm(f => ({ ...f, deadline: e.target.value }))} className="px-3 py-2 rounded-lg border border-[#ECECF1] font-jakarta text-sm text-[#252533] focus:outline-none focus:ring-2 focus:ring-[#6554E8]/20 focus:border-[#6554E8]" />
             </label>
+            {editProject && (
+              <label className="flex flex-col gap-1.5">
+                <div className="flex items-center justify-between">
+                  <span className="font-jakarta text-xs font-semibold text-[#252533]">Progress</span>
+                  <span className="font-jakarta text-xs font-semibold text-[#6554E8] tabular-nums">{form.progress}%</span>
+                </div>
+                <input
+                  type="range" min={0} max={100} step={1}
+                  value={form.progress}
+                  onChange={e => setForm(f => ({ ...f, progress: Number(e.target.value) }))}
+                  className="w-full accent-[#6554E8] cursor-pointer"
+                />
+                <div className="h-2 rounded-full bg-[#F0ECFF] overflow-hidden">
+                  <div className="h-full rounded-full transition-all duration-300" style={{ width: `${form.progress}%`, background: progressColor(form.progress) }} />
+                </div>
+              </label>
+            )}
             <label className="flex flex-col gap-1">
               <span className="font-jakarta text-xs font-semibold text-[#252533]">Status</span>
               <select value={form.status} onChange={e => setForm(f => ({ ...f, status: e.target.value }))} className="px-3 py-2 rounded-lg border border-[#ECECF1] font-jakarta text-sm text-[#252533] focus:outline-none focus:ring-2 focus:ring-[#6554E8]/20 focus:border-[#6554E8]">

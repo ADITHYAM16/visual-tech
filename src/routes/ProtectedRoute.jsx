@@ -33,7 +33,7 @@ export function RoleBasedRoute({ children, allowedRole }) {
   const location = useLocation();
 
   if (loading) return <LoadingScreen />;
-  if (!isAuthenticated) return <Navigate to="/login" state={{ from: location }} replace />;
+  if (!isAuthenticated || !user) return <Navigate to="/login" state={{ from: location }} replace />;
 
   // Role always comes from DB-sourced user object, never from URL
   if (user.role !== allowedRole) {

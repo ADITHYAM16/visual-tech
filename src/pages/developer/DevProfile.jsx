@@ -2,6 +2,15 @@ import { useAuth } from '../../context/AuthContext';
 import { useSupabase } from '../../hooks/useSupabase';
 import { supabase } from '../../lib/supabase';
 import { progressColor } from '../../utils/formatters';
+import { projectService } from '../../services/projectService';
+import { FolderKanban } from 'lucide-react';
+
+const statusColors = {
+  'In Progress': 'bg-[#A9DDD6] text-[#073B3B]',
+  Planning:      'bg-[#C9C9EF] text-[#073B3B]',
+  Completed:     'bg-[#D8EFB7] text-[#073B3B]',
+  'On Hold':     'bg-[#F2BFC8] text-[#073B3B]',
+};
 
 export default function DevProfile() {
   const { user } = useAuth();
@@ -16,14 +25,11 @@ export default function DevProfile() {
     return data;
   }, null, [user?.id]);
 
-  const { data: projects } = useSupabase(async () => {
-    const { data, error } = await supabase
-      .from('project_members')
-      .select('projects(id, project_name, progress, status)')
-      .eq('user_id', user?.id);
-    if (error) return [];
-    return data.map(pm => pm.projects).filter(p => p && p.status !== 'Archived');
-  }, null, [user?.id]);
+  const { data: projects, loading: projectsLoading } = useSupabase(
+    () => projectService.getByDeveloper(user?.id),
+    null,
+    [user?.id]
+  );
 
   return (
     <>
@@ -76,20 +82,48 @@ export default function DevProfile() {
             </div>
           </div>
 
-          <div className="bg-white rounded-xl border border-[#D4E6E5] dev-card-shadow p-6 flex flex-col gap-3">
-            <h2 className="font-wix font-semibold text-[#183B3B]">Assigned Projects</h2>
-            <div className="flex flex-col gap-2">
-              {(projects ?? []).map(p => (
-                <div key={p.id} className="flex items-center gap-3 p-3 rounded-xl bg-[#EAF5F2] border border-[#D4E6E5]">
-                  <span className="font-instrument text-sm font-semibold text-[#183B3B] flex-1 truncate">{p.project_name}</span>
-                  <div className="w-20 h-2 rounded-full bg-white overflow-hidden shrink-0">
-                    <div className="h-full rounded-full" style={{ width: `${p.progress}%`, background: progressColor(p.progress) }} />
-                  </div>
-                  <span className="font-instrument text-xs text-[#073B3B] font-semibold tabular-nums w-8 text-right">{p.progress}%</span>
-                </div>
-              ))}
-              {!(projects ?? []).length && <p className="font-instrument text-sm text-[#516261] text-center py-4">No projects assigned yet.</p>}
+          <div className="bg-white rounded-xl border border-[#D4E6E5] dev-card-shadow p-6 flex flex-col gap-4">
+            <div className="flex items-center gap-2">
+              <span className="w-8 h-8 rounded-full bg-[#D8F0E8] text-[#073B3B] inline-flex items-center justify-center"><FolderKanban size={16} /></span>
+              <h2 className="font-wix font-semibold text-[#183B3B]">Assigned Projects</h2>
+              <span className="ml-auto px-2.5 py-0.5 rounded-full bg-[#EAF5F2] border border-[#D4E6E5] font-instrument text-xs font-semibold text-[#073B3B] tabular-nums">{(projects ?? []).length}</span>
             </div>
+
+            {projectsLoading ? (
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                {[...Array(2)].map((_, i) => <div key={i} className="h-36 rounded-xl bg-[#EAF5F2] animate-pulse" />)}
+              </div>
+            ) : (projects ?? []).length === 0 ? (
+              <p className="font-instrument text-sm text-[#516261] text-center py-6">No projects assigned yet.</p>
+            ) : (
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                {(projects ?? []).map(p => (
+                  <article key={p.id} className="rounded-xl border border-[#D4E6E5] bg-[#EAF5F2] p-4 flex flex-col gap-3">
+                    <div className="flex items-start justify-between gap-2">
+                      <div className="min-w-0">
+                        <p className="font-wix font-semibold text-sm text-[#183B3B] truncate">{p.project_name}</p>
+                        {p.project_code && <p className="font-instrument text-[11px] font-mono text-[#073B3B]">{p.project_code}</p>}
+                      </div>
+                      <span className={`shrink-0 px-2.5 py-0.5 rounded-full font-instrument text-[11px] font-semibold ${statusColors[p.status] || 'bg-gray-100 text-gray-700'}`}>{p.status}</span>
+                    </div>
+                    {p.description && <p className="font-instrument text-xs text-[#516261] line-clamp-2">{p.description}</p>}
+                    <div className="flex flex-col gap-1">
+                      <div className="flex items-center justify-between">
+                        <span className="font-instrument text-xs text-[#516261]">Progress</span>
+                        <span className="font-instrument text-xs font-semibold text-[#183B3B] tabular-nums">{p.progress}%</span>
+                      </div>
+                      <div className="h-1.5 rounded-full bg-white overflow-hidden">
+                        <div className="h-full rounded-full transition-all duration-500" style={{ width: `${p.progress}%`, background: progressColor(p.progress) }} />
+                      </div>
+                    </div>
+                    <div className="flex items-center justify-between text-[11px] font-instrument text-[#516261] pt-1 border-t border-[#D4E6E5]">
+                      <span>PM: <span className="font-semibold text-[#183B3B]">{p.manager_name}</span></span>
+                      <span>Due: <span className="font-semibold text-[#183B3B]">{p.deadline || '—'}</span></span>
+                    </div>
+                  </article>
+                ))}
+              </div>
+            )}
           </div>
         </div>
       </div>

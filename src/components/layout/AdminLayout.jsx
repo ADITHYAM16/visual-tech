@@ -4,8 +4,9 @@ import { useAuth } from '../../context/AuthContext';
 import {
   LayoutDashboard, Users, FolderKanban, CheckSquare, UsersRound,
   BarChart3, FileSpreadsheet, History, ShieldCheck,
-  LogOut, Menu, X, Bell, Search, ChevronDown, Shield
+  LogOut, Menu, X, Search, ChevronDown, MessageSquare
 } from 'lucide-react';
+import NotificationBell from '../ui/NotificationBell';
 import ProfilePicUpload from '../ui/ProfilePicUpload';
 import logo from '../../assets/Visual Tech Orbital Logo.png';
 
@@ -15,6 +16,7 @@ const navItems = [
   { to: '/admin/projects',   icon: FolderKanban,    label: 'Project Management' },
   { to: '/admin/tasks',      icon: CheckSquare,     label: 'Task Management' },
   { to: '/admin/team',       icon: UsersRound,      label: 'Team Management' },
+  { to: '/admin/messages',   icon: MessageSquare,   label: 'Messages' },
   { to: '/admin/analytics',  icon: BarChart3,       label: 'Analytics' },
   { to: '/admin/reports',    icon: FileSpreadsheet, label: 'Reports' },
   { to: '/admin/activity',   icon: History,         label: 'Activity Logs' },
@@ -99,10 +101,7 @@ export default function AdminLayout() {
             </div>
           </div>
           <div className="flex items-center gap-3">
-            <button aria-label="Notifications" className="relative p-2 rounded-full bg-white border border-[#DCD6E8] text-[#484554] hover:bg-[#EAE4FF] transition-colors">
-              <Bell size={16} />
-              <span aria-hidden className="absolute -top-0.5 -right-0.5 w-4 h-4 rounded-full bg-[#6D4AFE] text-white font-jakarta text-[10px] flex items-center justify-center">3</span>
-            </button>
+            <NotificationBell />
             <button className="flex items-center gap-2 pl-1.5 pr-3 py-1 rounded-full bg-white border border-[#DCD6E8] hover:bg-[#EAE4FF] transition-colors">
               {user?.profile_image
                 ? <img src={user.profile_image} alt={user.full_name} className="w-8 h-8 rounded-full object-cover" />
